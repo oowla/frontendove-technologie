@@ -50,7 +50,7 @@ export const initialItems = [
     brand: 'Dr. Martens',
     condition_status: 'very_good',
     item_status: 'available',
-    images: ['images/shoes.jpg']
+    images: ['images/drmartens.jpg']
   },
   {
     id: 3,
@@ -63,7 +63,7 @@ export const initialItems = [
     brand: 'Killstar',
     condition_status: 'new_no_tags',
     item_status: 'available',
-    images: ['images/skirt.jpg']
+    images: ['images/killstar.jpg']
   },
   {
     id: 4,
@@ -76,7 +76,7 @@ export const initialItems = [
     brand: 'Vintage',
     condition_status: 'good',
     item_status: 'available',
-    images: ['images/jacket.jpg']
+    images: ['images/leather_jacket.jpg']
   },
   {
     id: 5,
@@ -89,7 +89,7 @@ export const initialItems = [
     brand: 'Lip Service',
     condition_status: 'very_good',
     item_status: 'available',
-    images: ['images/vinyl-top.jpg']
+    images: ['images/lip_service.jpg']
   },
   {
     id: 6,
