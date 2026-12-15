@@ -1,24 +1,13 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { initialItems, categories } from '../data/mockData'
+import { load, save } from '../utils/storage'
 import { useAuthStore } from './auth'
+import { useSocialStore } from './social'
 
 export const useItemsStore = defineStore('items', () => {
-  const items = ref(
-    JSON.parse(localStorage.getItem('nocturne_items')) || initialItems
-  )
-
-  const likesByUser = ref(
-    JSON.parse(localStorage.getItem('nocturne_likes')) || {}
-  )
-
-  function saveItems() {
-    localStorage.setItem('nocturne_items', JSON.stringify(items.value))
-  }
-
-  function saveLikes() {
-    localStorage.setItem('nocturne_likes', JSON.stringify(likesByUser.value))
-  }
+  const items = ref(load('items', initialItems))
+  const likesByUser = ref(load('likes', {}))
 
   const availableItems = computed(() =>
     items.value.filter((item) => item.item_status === 'available')
@@ -64,11 +53,11 @@ export const useItemsStore = defineStore('items', () => {
     const idx = likesByUser.value[uid].indexOf(Number(itemId))
     if (idx > -1) {
       likesByUser.value[uid].splice(idx, 1)
-      saveLikes()
+      save('likes', likesByUser.value)
       return 'unliked'
     } else {
       likesByUser.value[uid].push(Number(itemId))
-      saveLikes()
+      save('likes', likesByUser.value)
       return 'liked'
     }
   }
@@ -89,7 +78,7 @@ export const useItemsStore = defineStore('items', () => {
       ...newItemData
     }
     items.value.unshift(item)
-    saveItems()
+    save('items', items.value)
     return item.id
   }
 
@@ -97,7 +86,7 @@ export const useItemsStore = defineStore('items', () => {
     const idx = items.value.findIndex((i) => i.id === Number(id))
     if (idx !== -1) {
       items.value[idx] = { ...items.value[idx], ...updatedFields }
-      saveItems()
+      save('items', items.value)
       return true
     }
     return false
@@ -105,17 +94,29 @@ export const useItemsStore = defineStore('items', () => {
 
   function deleteItem(id) {
     items.value = items.value.filter((i) => i.id !== Number(id))
-    saveItems()
+    save('items', items.value)
+  }
+
+  function deleteListingsBySeller(sellerId) {
+    items.value = items.value.filter(
+      (i) => !(i.seller_id === Number(sellerId) && i.item_status === 'available')
+    )
+    save('items', items.value)
   }
 
   function buyItem(id) {
+    const auth = useAuthStore()
+    const social = useSocialStore()
     const item = getItemById(id)
-    if (item && item.item_status === 'available') {
-      item.item_status = 'sold'
-      saveItems()
-      return true
-    }
-    return false
+
+    if (!auth.currentUser || !item) return false
+    if (item.item_status !== 'available') return false
+    if (item.seller_id === auth.currentUser.id) return false
+
+    item.item_status = 'sold'
+    save('items', items.value)
+    social.createOrder(item, auth.currentUser.id)
+    return true
   }
 
   return {
@@ -131,6 +132,7 @@ export const useItemsStore = defineStore('items', () => {
     addItem,
     updateItem,
     deleteItem,
+    deleteListingsBySeller,
     buyItem
   }
 })

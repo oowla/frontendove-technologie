@@ -1,24 +1,14 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { initialUsers } from '../data/mockData'
+import { load, save, remove } from '../utils/storage'
+import { useItemsStore } from './items'
 
 export const useAuthStore = defineStore('auth', () => {
-  const users = ref(
-    JSON.parse(localStorage.getItem('nocturne_users')) || initialUsers
-  )
-  const currentUser = ref(
-    JSON.parse(localStorage.getItem('nocturne_current_user')) || null
-  )
+  const users = ref(load('users', initialUsers))
+  const currentUser = ref(load('current_user', null))
 
   const isAuthenticated = computed(() => !!currentUser.value)
-
-  function saveUsers() {
-    localStorage.setItem('nocturne_users', JSON.stringify(users.value))
-  }
-
-  function saveSession() {
-    localStorage.setItem('nocturne_current_user', JSON.stringify(currentUser.value))
-  }
 
   function login(email, password) {
     const found = users.value.find(
@@ -28,7 +18,7 @@ export const useAuthStore = defineStore('auth', () => {
       return { success: false, message: 'Wrong email or password. Please try again.' }
     }
     currentUser.value = { id: found.id, username: found.username, email: found.email }
-    saveSession()
+    save('current_user', currentUser.value)
     return { success: true }
   }
 
@@ -46,17 +36,28 @@ export const useAuthStore = defineStore('auth', () => {
       joined: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
     }
     users.value.push(newUser)
-    saveUsers()
+    save('users', users.value)
     return { success: true }
   }
 
   function logout() {
     currentUser.value = null
-    localStorage.removeItem('nocturne_current_user')
+    remove('current_user')
   }
 
   function getUserById(id) {
     return users.value.find((u) => u.id === Number(id)) || null
+  }
+
+  function deleteAccount() {
+    if (!currentUser.value) return false
+
+    const userId = currentUser.value.id
+    useItemsStore().deleteListingsBySeller(userId)
+    users.value = users.value.filter((u) => u.id !== userId)
+    save('users', users.value)
+    logout()
+    return true
   }
 
   return {
@@ -66,6 +67,7 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     register,
     logout,
-    getUserById
+    getUserById,
+    deleteAccount
   }
 })
