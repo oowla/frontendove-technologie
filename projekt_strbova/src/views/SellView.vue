@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { useItemsStore } from '../stores/items'
 import { resizeImage } from '../utils/image'
 import SectionTitle from '../components/SectionTitle.vue'
+import AlertMessage from '../components/AlertMessage.vue'
 
 const itemsStore = useItemsStore()
 const router = useRouter()
@@ -54,9 +55,9 @@ function handleSubmit() {
     <div class="sell-container">
       <SectionTitle title="List an Item" />
 
-      <div v-if="errorMessage" class="error-box">
+      <AlertMessage v-if="errorMessage">
         {{ errorMessage }}
-      </div>
+      </AlertMessage>
 
       <form class="sell-form" @submit.prevent="handleSubmit">
         <div class="form-section">
@@ -131,11 +132,13 @@ function handleSubmit() {
               <label for="condition_status">Condition</label>
               <select id="condition_status" v-model="conditionStatus" required>
                 <option value="">Select Condition...</option>
-                <option value="new_tags">New with tags</option>
-                <option value="new_no_tags">New without tags</option>
-                <option value="very_good">Very Good</option>
-                <option value="good">Good</option>
-                <option value="flawed">Flawed / Distressed</option>
+                <option
+                  v-for="condition in itemsStore.conditions"
+                  :key="condition.value"
+                  :value="condition.value"
+                >
+                  {{ condition.label }}
+                </option>
               </select>
             </div>
           </div>

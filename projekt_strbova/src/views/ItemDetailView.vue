@@ -5,6 +5,7 @@ import { useItemsStore } from '../stores/items'
 import { useAuthStore } from '../stores/auth'
 import { useSocialStore } from '../stores/social'
 import ImageGallery from '../components/ImageGallery.vue'
+import AlertMessage from '../components/AlertMessage.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -56,21 +57,18 @@ function handleDelete() {
 </script>
 
 <template>
-  <main class="vinted-item-main">
-    <div v-if="!item" class="error-box">
+  <main class="item-detail-main">
+    <AlertMessage v-if="!item">
       The ad was not found or was deleted.
-    </div>
+    </AlertMessage>
 
     <div v-else class="big-white-wrapper">
       <ImageGallery :images="item.images" :alt-text="item.title" />
 
       <div class="item-details-content">
-        <div
-          v-if="purchaseSuccess"
-          style="background: #d4edda; color: #155724; border: 1px solid #c3e6cb; padding: 15px; margin-bottom: 20px; font-weight: bold;"
-        >
+        <AlertMessage v-if="purchaseSuccess" variant="success">
           Purchase successful! You can now leave a review on the seller's profile.
-        </div>
+        </AlertMessage>
 
         <h1 class="item-title">{{ item.title }}</h1>
         <div class="item-price">${{ item.price }}</div>
@@ -86,7 +84,7 @@ function handleDelete() {
           </div>
           <div class="spec-row">
             <span class="spec-label">Condition</span>
-            <span class="spec-value">{{ item.condition_status }}</span>
+            <span class="spec-value">{{ itemsStore.getConditionLabel(item.condition_status) }}</span>
           </div>
           <div class="spec-row">
             <span class="spec-label">Category</span>
@@ -111,10 +109,12 @@ function handleDelete() {
 
         <div class="item-actions">
           <template v-if="isOwner">
-            <RouterLink :to="`/edit/${item.id}`" class="action-link">
-              <button class="btn-primary" style="width: 100%; padding: 15px; margin-bottom: 10px;">
-                <i class="fa-solid fa-pen"></i> EDIT ITEM
-              </button>
+            <RouterLink
+              :to="`/edit/${item.id}`"
+              class="btn-primary btn-block"
+              style="padding: 15px; margin-bottom: 10px;"
+            >
+              <i class="fa-solid fa-pen"></i> EDIT ITEM
             </RouterLink>
             <button
               class="btn-sell"
@@ -153,10 +153,13 @@ function handleDelete() {
               </button>
             </template>
 
-            <RouterLink v-else to="/login" style="width: 100%; text-decoration: none; display: block;">
-              <button class="btn-primary" style="width: 100%; padding: 20px; font-size: 1rem; letter-spacing: 2px;">
-                LOG IN TO BUY
-              </button>
+            <RouterLink
+              v-else
+              to="/login"
+              class="btn-primary btn-block"
+              style="padding: 20px; font-size: 1rem; letter-spacing: 2px;"
+            >
+              LOG IN TO BUY
             </RouterLink>
           </template>
         </div>

@@ -12,9 +12,7 @@ const itemsStore = useItemsStore()
       <div class="hero-text">
         <h1>Curate Your<br>Dark Aesthetic.</h1>
         <p>Buy and sell alternative, gothic, and vintage fashion. Give dark garments a second life.</p>
-        <RouterLink to="/search" style="text-decoration: none;">
-          <button class="btn-primary">SHOP THE ARCHIVE</button>
-        </RouterLink>
+        <RouterLink to="/search" class="btn-primary">SHOP THE ARCHIVE</RouterLink>
       </div>
       <div class="hero-image">
         <img :src="'images/skull.jpg'" alt="Dark Fashion" />

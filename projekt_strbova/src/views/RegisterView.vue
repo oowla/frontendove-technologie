@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useAuthStore } from '../stores/auth'
 import SectionTitle from '../components/SectionTitle.vue'
+import AlertMessage from '../components/AlertMessage.vue'
 
 const auth = useAuthStore()
 
@@ -34,17 +35,13 @@ function handleRegister() {
         <SectionTitle title="Sign Up" />
       </div>
 
-      <div v-if="errorMessage" class="error-box">
+      <AlertMessage v-if="errorMessage">
         {{ errorMessage }}
-      </div>
+      </AlertMessage>
 
-      <div
-        v-if="successMessage"
-        class="error-box"
-        style="background-color: #d4edda; color: #155724; border-color: #c3e6cb;"
-      >
+      <AlertMessage v-if="successMessage" variant="success">
         {{ successMessage }}
-      </div>
+      </AlertMessage>
 
       <form class="auth-form" @submit.prevent="handleRegister">
         <div class="form-group">

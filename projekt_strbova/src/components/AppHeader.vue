@@ -2,9 +2,10 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
-import { categories } from '../data/mockData'
+import { useItemsStore } from '../stores/items'
 
 const auth = useAuthStore()
+const itemsStore = useItemsStore()
 const router = useRouter()
 const searchQuery = ref('')
 
@@ -30,7 +31,7 @@ function handleLogout() {
           </a>
           <div class="dropdown-menu">
             <RouterLink
-              v-for="cat in categories"
+              v-for="cat in itemsStore.categories"
               :key="cat.id"
               :to="{ path: '/search', query: { category: cat.id } }"
             >
@@ -81,10 +82,12 @@ function handleLogout() {
           <i class="fa-regular fa-user"></i>
         </RouterLink>
 
-        <RouterLink to="/sell" style="text-decoration: none;">
-          <button class="btn-sell" style="background-color: var(--white); color: var(--dark-charcoal);">
-            SELL ITEM
-          </button>
+        <RouterLink
+          to="/sell"
+          class="btn-sell"
+          style="background-color: var(--white); color: var(--dark-charcoal);"
+        >
+          SELL ITEM
         </RouterLink>
       </div>
     </div>

@@ -6,6 +6,14 @@ export const categories = [
   { id: 5, name: 'Vintage Decor' }
 ]
 
+export const conditions = [
+  { value: 'new_tags', label: 'New with tags' },
+  { value: 'new_no_tags', label: 'New without tags' },
+  { value: 'very_good', label: 'Very Good' },
+  { value: 'good', label: 'Good' },
+  { value: 'flawed', label: 'Flawed / Distressed' }
+]
+
 export const initialUsers = [
   {
     id: 1,

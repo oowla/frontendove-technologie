@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { useItemsStore } from '../stores/items'
 import { useAuthStore } from '../stores/auth'
 import SectionTitle from '../components/SectionTitle.vue'
+import AlertMessage from '../components/AlertMessage.vue'
 
 const route = useRoute()
 const itemsStore = useItemsStore()
@@ -34,22 +35,19 @@ function handleUpdate() {
 
 <template>
   <main class="sell-main">
-    <div v-if="!hasPermission" class="error-box">
+    <AlertMessage v-if="!hasPermission">
       You do not have permission to edit this item.
-    </div>
+    </AlertMessage>
 
     <div v-else class="sell-container">
       <SectionTitle title="Edit Listing" />
 
-      <div
-        v-if="successMessage"
-        style="background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; padding: 15px; font-weight: bold; margin-bottom: 20px;"
-      >
+      <AlertMessage v-if="successMessage" variant="success">
         {{ successMessage }}
         <RouterLink :to="`/item/${item.id}`" style="margin-left: 10px; color: #155724;">
           View item &rarr;
         </RouterLink>
-      </div>
+      </AlertMessage>
 
       <form @submit.prevent="handleUpdate">
         <div class="form-group">

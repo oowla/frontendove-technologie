@@ -2,6 +2,7 @@
 import { useItemsStore } from '../stores/items'
 import ProductCard from '../components/ProductCard.vue'
 import SectionTitle from '../components/SectionTitle.vue'
+import AlertMessage from '../components/AlertMessage.vue'
 import { ref } from 'vue'
 
 const itemsStore = useItemsStore()
@@ -16,14 +17,16 @@ function handleLikeToggled({ status }) {
 <template>
   <main style="max-width: 1400px; margin: 60px auto; padding: 0 5%;">
     <SectionTitle title="Your Liked Items" />
-    <p v-if="notice" class="liked-notice">{{ notice }}</p>
+    <AlertMessage v-if="notice" variant="info">
+      {{ notice }}
+    </AlertMessage>
 
     <div v-if="itemsStore.likedItems.length > 0" class="product-grid">
       <ProductCard
-        @like-toggled="handleLikeToggled"
         v-for="item in itemsStore.likedItems"
         :key="item.id"
         :item="item"
+        @like-toggled="handleLikeToggled"
       />
     </div>
 
@@ -37,11 +40,3 @@ function handleLikeToggled({ status }) {
     </div>
   </main>
 </template>
-<style scoped>
-.liked-notice {
-  border: 2px solid var(--red-crimson);
-  color: var(--red-crimson);
-  padding: 10px 16px;
-  font-weight: bold;
-}
-</style>

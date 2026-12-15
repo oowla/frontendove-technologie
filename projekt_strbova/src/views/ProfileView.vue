@@ -8,6 +8,7 @@ import ProductCard from '../components/ProductCard.vue'
 import SectionTitle from '../components/SectionTitle.vue'
 import StarRating from '../components/StarRating.vue'
 import ReviewCard from '../components/ReviewCard.vue'
+import AlertMessage from '../components/AlertMessage.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -67,9 +68,9 @@ function handleDeleteAccount() {
 
 <template>
   <main style="max-width: 1200px; margin: 40px auto 100px auto; padding: 0 5%;">
-    <div v-if="!profileUser" class="error-box">
+    <AlertMessage v-if="!profileUser">
       User not found.
-    </div>
+    </AlertMessage>
 
     <template v-else>
       <div class="profile-header">
@@ -112,12 +113,9 @@ function handleDeleteAccount() {
           <span style="font-size: 13px; color: var(--grey);">({{ ratingData.total }} Reviews)</span>
         </div>
 
-        <div
-          v-if="reviewMessage"
-          style="background: #d4edda; color: #155724; padding: 12px 18px; margin-bottom: 20px; border: 1px solid #c3e6cb;"
-        >
+        <AlertMessage v-if="reviewMessage" variant="success">
           {{ reviewMessage }}
-        </div>
+        </AlertMessage>
 
         <div v-if="unreviewedOrders.length > 0" class="review-form-card">
           <h4 style="font-family: 'Playfair Display'; margin-bottom: 15px;">Leave a Review</h4>

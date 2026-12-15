@@ -121,6 +121,24 @@ button {
     background-color: var(--red-hover);
 }
 
+a.btn-primary,
+a.btn-sell {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+a.btn-sell {
+    font-size: 13px;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
 .hero {
     max-width: 1400px;
     margin: 40px auto;
@@ -825,17 +843,6 @@ select:focus {
     flex-direction: column;
 }
 
-.error-box {
-    background-color: #ffcccc;
-    color: var(--red-crimson);
-    border: 1px solid var(--red-crimson);
-    padding: 15px;
-    margin-bottom: 20px;
-    font-size: 14px;
-    font-weight: bold;
-    text-align: center;
-}
-
 .auth-links {
     margin-top: 25px;
     text-align: center;
@@ -941,7 +948,7 @@ header .hidden-search-input:focus {
 }
 
 
-.vinted-item-main {
+.item-detail-main {
     width: 85%; 
     max-width: 1300px; 
     margin: 50px auto 100px auto; 
@@ -1026,11 +1033,6 @@ header .hidden-search-input:focus {
     color: var(--grey);
     font-size: 15px;
     margin-bottom: 40px;
-}
-
-.action-link {
-    text-decoration: none;
-    display: block;
 }
 
 @media (max-width: 900px) {

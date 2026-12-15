@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useItemsStore } from '../stores/items'
 import ProductCard from '../components/ProductCard.vue'
 import SectionTitle from '../components/SectionTitle.vue'
+import AlertMessage from '../components/AlertMessage.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -19,6 +20,8 @@ watch(
     selectedCategory.value = newQuery.category || ''
   }
 )
+
+const activeCategoryId = computed(() => Number(selectedCategory.value) || null)
 
 const filteredItems = computed(() =>
   itemsStore.searchItems(searchQuery.value, selectedCategory.value)
@@ -44,6 +47,11 @@ function submitSearch() {
   })
 }
 
+function selectCategory(categoryId) {
+  selectedCategory.value = categoryId
+  submitSearch()
+}
+
 function clearFilters() {
   searchQuery.value = ''
   selectedCategory.value = ''
@@ -64,20 +72,20 @@ function clearFilters() {
         <button type="submit" class="btn-primary">SEARCH</button>
       </form>
 
-      <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <div class="category-filters">
         <button
-          class="btn-sell"
-          :style="!selectedCategory ? 'background: var(--dark-charcoal); color: var(--white); border-color: var(--dark-charcoal);' : 'color: var(--dark-charcoal); border-color: var(--dark-charcoal);'"
-          @click="selectedCategory = ''; submitSearch()"
+          class="btn-sell category-btn"
+          :class="{ active: !activeCategoryId }"
+          @click="selectCategory('')"
         >
           All
         </button>
         <button
           v-for="cat in itemsStore.categories"
           :key="cat.id"
-          class="btn-sell"
-          :style="Number(selectedCategory) === cat.id ? 'background: var(--dark-charcoal); color: var(--white); border-color: var(--dark-charcoal);' : 'color: var(--dark-charcoal); border-color: var(--dark-charcoal);'"
-          @click="selectedCategory = cat.id; submitSearch()"
+          class="btn-sell category-btn"
+          :class="{ active: activeCategoryId === cat.id }"
+          @click="selectCategory(cat.id)"
         >
           {{ cat.name }}
         </button>
@@ -94,13 +102,26 @@ function clearFilters() {
       />
     </div>
 
-    <div
-      v-else
-      class="error-box"
-      style="width: 100%; background-color: var(--white); color: var(--dark-charcoal); border-color: var(--dark-charcoal);"
-    >
+    <AlertMessage v-else variant="info">
       No items found matching your dark aesthetic.
       <button class="btn-primary" style="margin-left: 15px;" @click="clearFilters">RESET FILTERS</button>
-    </div>
+    </AlertMessage>
   </main>
 </template>
+
+<style scoped>
+.category-filters {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.category-btn {
+  color: var(--dark-charcoal);
+  border-color: var(--dark-charcoal);
+}
+.category-btn.active {
+  background-color: var(--dark-charcoal);
+  color: var(--white);
+}
+</style>

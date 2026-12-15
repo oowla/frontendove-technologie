@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { initialItems, categories } from '../data/mockData'
+import { initialItems, categories, conditions } from '../data/mockData'
 import { load, save } from '../utils/storage'
 import { useAuthStore } from './auth'
 import { useSocialStore } from './social'
@@ -20,6 +20,11 @@ export const useItemsStore = defineStore('items', () => {
   function getCategoryName(categoryId) {
     const cat = categories.find((c) => c.id === Number(categoryId))
     return cat ? cat.name : 'Other'
+  }
+
+  function getConditionLabel(value) {
+    const condition = conditions.find((c) => c.value === value)
+    return condition ? condition.label : value
   }
 
   function searchItems(query = '', categoryId = '') {
@@ -122,10 +127,12 @@ export const useItemsStore = defineStore('items', () => {
   return {
     items,
     categories,
+    conditions,
     availableItems,
     likedItems,
     getItemById,
     getCategoryName,
+    getConditionLabel,
     searchItems,
     isLiked,
     toggleLike,

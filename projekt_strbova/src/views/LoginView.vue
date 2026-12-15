@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import SectionTitle from '../components/SectionTitle.vue'
+import AlertMessage from '../components/AlertMessage.vue'
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -34,9 +35,9 @@ function fillDemo() {
         <SectionTitle title="Log In" />
       </div>
 
-      <div v-if="errorMessage" class="error-box">
+      <AlertMessage v-if="errorMessage">
         {{ errorMessage }}
-      </div>
+      </AlertMessage>
 
       <form class="auth-form" @submit.prevent="handleLogin">
         <div class="form-group">
